@@ -5,7 +5,7 @@ title: 首页
 
 <section class="hero">
   <p class="hero-kicker">GitHub Portfolio</p>
-  <h1>ches2010</h1>
+  <h1>项目导航</h1>
   <p class="hero-lead">这里统一收录我的开源项目、实验仓库和技术笔记。点击卡片查看源码，也欢迎交流。</p>
   <div class="stats" id="stats">
     <div class="stat">
@@ -42,7 +42,7 @@ title: 首页
   {% for repo in site.data.repos %}
   <a class="repo-card" href="{{ repo.html_url }}" target="_blank" rel="noopener noreferrer"
      data-name="{{ repo.name | downcase }}"
-     data-desc="{{ repo.description | default: '' | downcase }}"
+     data-desc="{{ repo.description | default: '' | downcase | escape }}"
      data-lang="{{ repo.language | default: '' }}"
      data-stars="{{ repo.stargazers_count | default: 0 }}"
      data-forks="{{ repo.forks_count | default: 0 }}"
