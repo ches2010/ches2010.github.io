@@ -1,0 +1,23 @@
+title: ches2010
+description: 仓库导航 · 项目展示 · 技术记录
+theme: jekyll-theme-slate
+
+url: "https://ches2010.github.io"
+baseurl: ""
+lang: zh-CN
+
+show_downloads: false
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - scripts
+  - .github
+  - node_modules
+  - package.json
+  - package-lock.json
