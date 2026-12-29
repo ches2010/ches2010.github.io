@@ -1,0 +1,133 @@
+---
+layout: default
+title: 首页
+---
+
+<section class="hero">
+  <p class="hero-kicker">GitHub Portfolio</p>
+  <h1>ches2010</h1>
+  <p class="hero-lead">这里统一收录我的开源项目、实验仓库和技术笔记。点击卡片查看源码，也欢迎交流。</p>
+  <div class="stats" id="stats">
+    <div class="stat">
+      <span class="stat-num" id="stat-count">0</span>
+      <span class="stat-label">仓库</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stat-stars">0</span>
+      <span class="stat-label">Stars</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stat-forks">0</span>
+      <span class="stat-label">Forks</span>
+    </div>
+  </div>
+</section>
+
+<section class="toolbar">
+  <input id="search" type="search" placeholder="搜索仓库名称或描述…" autocomplete="off" aria-label="搜索仓库">
+  <select id="lang-filter" aria-label="按语言筛选">
+    <option value="">全部语言</option>
+  </select>
+  <label class="sort-label">
+    排序
+    <select id="sort" aria-label="排序方式">
+      <option value="updated">最近更新</option>
+      <option value="stars">Stars 最多</option>
+      <option value="name">名称 A-Z</option>
+    </select>
+  </label>
+</section>
+
+<section class="repo-grid" id="repo-grid">
+  {% for repo in site.data.repos %}
+  <a class="repo-card" href="{{ repo.html_url }}" target="_blank" rel="noopener noreferrer"
+     data-name="{{ repo.name | downcase }}"
+     data-desc="{{ repo.description | default: '' | downcase }}"
+     data-lang="{{ repo.language | default: '' }}"
+     data-stars="{{ repo.stargazers_count | default: 0 }}"
+     data-forks="{{ repo.forks_count | default: 0 }}"
+     data-updated="{{ repo.updated_at | default: '' }}">
+    <div class="card-head">
+      <span class="repo-name">{{ repo.name }}</span>
+      <span class="stars" title="Stars">★ {{ repo.stargazers_count | default: 0 }}</span>
+    </div>
+    <p class="repo-desc">{% if repo.description %}{{ repo.description | escape }}{% else %}暂无描述{% endif %}</p>
+    <div class="card-meta">
+      {% if repo.language %}
+      <span class="lang"><i class="dot" style="background:{{ repo.language_color | default: '#8b949e' }}"></i>{{ repo.language }}</span>
+      {% endif %}
+      <span class="updated">更新于 {{ repo.updated_at | default: '' | slice: 0, 10 }}</span>
+    </div>
+    {% if repo.archived %}
+    <span class="badge archived">已归档</span>
+    {% endif %}
+  </a>
+  {% endfor %}
+</section>
+
+<p class="empty" id="empty" hidden>没有匹配的仓库，换个关键词试试。</p>
+
+<footer class="site-foot">
+  <p>共 <span id="foot-count">0</span> 个仓库 · 数据来自 GitHub API，每日自动更新</p>
+  <p class="foot-links">
+    <a href="https://github.com/ches2010" target="_blank" rel="noopener noreferrer">GitHub 主页</a> ·
+    <a href="https://github.com/ches2010/ches2010.github.io" target="_blank" rel="noopener noreferrer">本站源码</a>
+  </p>
+</footer>
+
+<script>
+  (function () {
+    const grid = document.getElementById('repo-grid');
+    const cards = Array.from(grid.querySelectorAll('.repo-card'));
+    const search = document.getElementById('search');
+    const langFilter = document.getElementById('lang-filter');
+    const sort = document.getElementById('sort');
+    const empty = document.getElementById('empty');
+
+    let totalStars = 0, totalForks = 0;
+    cards.forEach(card => {
+      totalStars += parseInt(card.dataset.stars || '0', 10) || 0;
+      totalForks += parseInt(card.dataset.forks || '0', 10) || 0;
+    });
+    document.getElementById('stat-count').textContent = cards.length;
+    document.getElementById('stat-stars').textContent = totalStars.toLocaleString();
+    document.getElementById('stat-forks').textContent = totalForks.toLocaleString();
+    document.getElementById('foot-count').textContent = cards.length;
+
+    const langs = Array.from(new Set(cards.map(c => c.dataset.lang).filter(Boolean))).sort();
+    langs.forEach(lang => {
+      const opt = document.createElement('option');
+      opt.value = lang;
+      opt.textContent = lang;
+      langFilter.appendChild(opt);
+    });
+
+    function apply() {
+      const q = search.value.trim().toLowerCase();
+      const lang = langFilter.value;
+      let visible = 0;
+      cards.forEach(card => {
+        const matchQ = !q || card.dataset.name.includes(q) || card.dataset.desc.includes(q);
+        const matchLang = !lang || card.dataset.lang === lang;
+        const show = matchQ && matchLang;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      empty.hidden = visible !== 0;
+    }
+
+    function sortCards() {
+      const mode = sort.value;
+      const sorted = cards.slice().sort((a, b) => {
+        if (mode === 'stars') return (parseInt(b.dataset.stars, 10) || 0) - (parseInt(a.dataset.stars, 10) || 0);
+        if (mode === 'name') return a.dataset.name.localeCompare(b.dataset.name);
+        return b.dataset.updated.localeCompare(a.dataset.updated);
+      });
+      sorted.forEach(card => grid.appendChild(card));
+    }
+
+    search.addEventListener('input', apply);
+    langFilter.addEventListener('change', apply);
+    sort.addEventListener('change', () => { sortCards(); apply(); });
+  })();
+</script>
