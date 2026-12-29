@@ -6,6 +6,8 @@ import urllib.request
 
 OWNER = os.environ.get("GITHUB_REPOSITORY_OWNER", "ches2010")
 EXCLUDE = {"ches2010.github.io"}
+# Forked repos that should still appear in the navigation page.
+INCLUDE_FORKS = {"tvbox"}
 
 LANG_COLORS = {
     "Python": "#3572A5",
@@ -77,7 +79,9 @@ def main():
 
     items = []
     for r in repos:
-        if r.get("name") in EXCLUDE or r.get("fork"):
+        if r.get("name") in EXCLUDE:
+            continue
+        if r.get("fork") and r.get("name") not in INCLUDE_FORKS:
             continue
         lang = r.get("language") or ""
         items.append(
