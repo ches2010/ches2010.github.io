@@ -503,5 +503,21 @@
     "updated_at": "2025-09-17T04:41:48Z",
     "archived": false,
     "topics": []
+  },
+  {
+    "name": "tvbox",
+    "full_name": "ches2010/tvbox",
+    "description": "OK影视、tvbox配置文件，如果喜欢，请Fork自用。使用前请仔细阅读仓库说明，一旦使用将被视为你已了解。",
+    "html_url": "https://github.com/ches2010/tvbox",
+    "homepage": "",
+    "has_pages": true,
+    "pages_url": "https://ches2010.github.io/tvbox/",
+    "language": "JavaScript",
+    "language_color": "#f1e05a",
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "updated_at": "2025-08-16T19:30:00Z",
+    "archived": false,
+    "topics": []
   }
 ]
