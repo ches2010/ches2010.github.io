@@ -18,6 +18,8 @@ exclude:
   - README.md
   - scripts
   - .github
+  - vendor
+  - .bundle
   - node_modules
   - package.json
   - package-lock.json
