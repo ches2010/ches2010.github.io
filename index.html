@@ -40,13 +40,14 @@ title: 首页
 
 <section class="repo-grid" id="repo-grid">
   {% for repo in site.data.repos %}
-  <a class="repo-card" href="{{ repo.html_url }}" target="_blank" rel="noopener noreferrer"
+  <article class="repo-card"
      data-name="{{ repo.name | downcase }}"
      data-desc="{{ repo.description | default: '' | downcase | escape }}"
      data-lang="{{ repo.language | default: '' }}"
      data-stars="{{ repo.stargazers_count | default: 0 }}"
      data-forks="{{ repo.forks_count | default: 0 }}"
      data-updated="{{ repo.updated_at | default: '' }}">
+    <a class="card-cover" href="{{ repo.html_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ repo.name }} 仓库"></a>
     <div class="card-head">
       <span class="repo-name">{{ repo.name }}</span>
       <span class="stars" title="Stars">★ {{ repo.stargazers_count | default: 0 }}</span>
@@ -58,10 +59,13 @@ title: 首页
       {% endif %}
       <span class="updated">更新于 {{ repo.updated_at | default: '' | slice: 0, 10 }}</span>
     </div>
+    {% if repo.pages_url %}
+    <a class="project-link" href="{{ repo.pages_url }}" target="_blank" rel="noopener noreferrer">项目主页 →</a>
+    {% endif %}
     {% if repo.archived %}
     <span class="badge archived">已归档</span>
     {% endif %}
-  </a>
+  </article>
   {% endfor %}
 </section>
 
