@@ -59,7 +59,7 @@ title: 首页
       {% endif %}
       <span class="updated">更新于 {{ repo.updated_at | default: '' | slice: 0, 10 }}</span>
     </div>
-    {% if repo.pages_url %}
+    {% if repo.has_pages and repo.pages_url != "" %}
     <a class="project-link" href="{{ repo.pages_url }}" target="_blank" rel="noopener noreferrer">项目主页 →</a>
     {% endif %}
     {% if repo.archived %}
