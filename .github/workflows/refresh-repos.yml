@@ -2,11 +2,12 @@ name: Refresh repo list
 
 on:
   schedule:
-    - cron: '17 3 * * *'
+    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: read
 
 jobs:
   refresh:
@@ -23,12 +24,12 @@ jobs:
 
       - name: Commit & push if changed
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add _data/repos.json
-          if git diff --cached --quiet; then
-            echo 'No changes'
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- _data/repos.json; then
+            echo "No changes"
           else
-            git commit -m 'chore: refresh repo list'
+            git add _data/repos.json
+            git commit -m "chore: refresh repo list"
             git push
           fi
