@@ -1,5 +1,21 @@
 [
   {
+    "name": "free-sub",
+    "full_name": "ches2010/free-sub",
+    "description": "每日自动整合发布的免费节点订阅（V2Ray + Clash Meta）",
+    "html_url": "https://github.com/ches2010/free-sub",
+    "homepage": "",
+    "has_pages": true,
+    "pages_url": "https://ches2010.github.io/free-sub/",
+    "language": "Python",
+    "language_color": "#3572A5",
+    "stargazers_count": 1,
+    "forks_count": 0,
+    "updated_at": "2027-01-02T08:44:46Z",
+    "archived": false,
+    "topics": []
+  },
+  {
     "name": "ohos-magnet",
     "full_name": "ches2010/ohos-magnet",
     "description": "HarmonyOS (7.0+) 磁力链接在线解析与在线播放：libtorrent 交叉编译 + NAPI 桥接 + 本地 Range 流服务",
@@ -28,22 +44,6 @@
     "stargazers_count": 0,
     "forks_count": 0,
     "updated_at": "2026-12-22T02:56:07Z",
-    "archived": false,
-    "topics": []
-  },
-  {
-    "name": "free-sub",
-    "full_name": "ches2010/free-sub",
-    "description": "每日自动整合发布的免费节点订阅（V2Ray + Clash Meta）",
-    "html_url": "https://github.com/ches2010/free-sub",
-    "homepage": "",
-    "has_pages": true,
-    "pages_url": "https://ches2010.github.io/free-sub/",
-    "language": "Python",
-    "language_color": "#3572A5",
-    "stargazers_count": 0,
-    "forks_count": 0,
-    "updated_at": "2026-12-21T16:04:09Z",
     "archived": false,
     "topics": []
   },
